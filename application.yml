@@ -53,7 +53,7 @@ logging:
             maxFileSize: 1GB
             maxHistory: 30
     request:
-        enabled: true
+        enabled: false
         includeClientInfo: true
         includeHeaders: false
         includePayload: true
@@ -81,8 +81,8 @@ plugins:
             youtube: true
         spotify:
             albumLoadLimit: 10
-            clientId: dc3b2b93b5e04a579e69e5f8ef7b8af7
-            clientSecret: f07c168e82cc4c8ea850cbbed56b13f8
+            clientId: ${SPOTIFY_CLIENT_ID}
+            clientSecret: ${SPOTIFY_CLIENT_SECRET}
             countryCode: IN
             localFiles: false
             playlistLoadLimit: 10
@@ -98,9 +98,9 @@ plugins:
             - ANDROID_VR
         enabled: true
         oauth:
-            enabled: false
-            refreshToken: null
-            skipInitialization: false
+            enabled: true
+            refreshToken: ${YOUTUBE_REFRESH_TOKEN}
+            skipInitialization: true
         remoteCipher:
             url: https://cipher.kikkia.dev/
             userAgent: lavalink-server
